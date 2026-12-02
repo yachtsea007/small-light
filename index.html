@@ -285,9 +285,8 @@ const approvedPosts = [
 ];
 
 function displayApprovedPosts() {
-  const heading = Array.from(document.querySelectorAll("h2,h3,h4"))
+ const heading = Array.from(document.querySelectorAll("h2,h3,h4,h5,h6,p,strong,div"))
     .find(el => el.textContent.trim() === "世界から寄せられた意見");
-
   if (!heading) return;
 
   const list = document.createElement("div");
