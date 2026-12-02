@@ -276,7 +276,7 @@ setLanguage("ja");
 </script>
 <script>
 // Small Light - Approved Contributions
-const approvedPosts = [
+const approvedPostData = [
   // 承認された投稿をここに追加します。
   {
   text: "【公開テスト / Test Post / 测试投稿】世界中の若者が互いを理解し、対話を重ね、平和のために共に行動することが大切です。",
@@ -290,9 +290,8 @@ function displayApprovedPosts() {
   if (!heading) return;
 
   const list = document.createElement("div");
-  list.id = "approvedPosts";
-
-  approvedPosts.forEach(post => {
+  list.id = "approvedPostList";
+  approvedPostData.forEach(post => {
     const article = document.createElement("article");
     article.style.cssText =
       "background:white;padding:18px;margin-top:15px;border-radius:8px;";
