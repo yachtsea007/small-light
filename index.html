@@ -279,7 +279,9 @@ setLanguage("ja");
 const approvedPostData = [
   // 承認された投稿をここに追加します。
   {
-  text: "【公開テスト / Test Post / 测试投稿】世界中の若者が互いを理解し、対話を重ね、平和のために共に行動することが大切です。",
+      text: "【公開テスト】世界中の若者が互いを理解し、対話を重ね、平和のために共に行動することが大切です。",
+    en: "[Test Post] It is important for young people around the world to understand one another, engage in dialogue, and work together for peace.",
+    zh: "【测试投稿】世界各地的年轻人应相互理解、持续对话，并为和平共同行动。",
   country: "日本 / Japan / 日本"
 },
 ];
@@ -297,8 +299,7 @@ function displayApprovedPosts() {
       "background:white;padding:18px;margin-top:15px;border-radius:8px;";
 
     const message = document.createElement("p");
-    message.textContent = post.text;
-
+    message.textContent = post[document.documentElement.lang] || post.text;
     const country = document.createElement("small");
     country.textContent = post.country || "";
 
@@ -310,6 +311,19 @@ function displayApprovedPosts() {
 }
 
 displayApprovedPosts();
+
+new MutationObserver(() => {
+  const list = document.getElementById("approvedPostList");
+  if (!list) return;
+  const lang = document.documentElement.lang;
+  list.querySelectorAll("article p").forEach((message, i) => {
+    const post = approvedPostData[i];
+    message.textContent = post[lang] || post.text;
+  });
+}).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["lang"]
+});
 </script>
   
  <style>
